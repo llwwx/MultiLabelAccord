@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "summary": {
+    "annotations": 2,
+    "unique_samples": 2,
+    "flagged_rows": 0
+  },
+  "details": {
+    "issues": []
+  }
+}

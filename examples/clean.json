@@ -1,0 +1,35 @@
+{
+  "vocabulary": [
+    "animal",
+    "dog",
+    "cat"
+  ],
+  "requires": [
+    [
+      "dog",
+      "animal"
+    ]
+  ],
+  "excludes": [
+    [
+      "dog",
+      "cat"
+    ]
+  ],
+  "records": [
+    {
+      "id": "1",
+      "labels": [
+        "animal",
+        "dog"
+      ]
+    },
+    {
+      "id": "2",
+      "labels": [
+        "animal",
+        "cat"
+      ]
+    }
+  ]
+}

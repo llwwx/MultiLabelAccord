@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "annotations": 2,
+    "unique_samples": 1,
+    "flagged_rows": 2
+  },
+  "details": {
+    "issues": [
+      {
+        "row": 0,
+        "id": "1",
+        "flags": [
+          "duplicate_label",
+          "excludes:dog,cat",
+          "requires:dog->animal"
+        ]
+      },
+      {
+        "row": 1,
+        "id": "1",
+        "flags": [
+          "conflicting_annotation"
+        ]
+      }
+    ]
+  }
+}
