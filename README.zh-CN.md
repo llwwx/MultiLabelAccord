@@ -62,7 +62,7 @@ multilabelaccord examples/flagged.json
 
 ## 工作原理
 
-vocabulary 列出可用标签，requires 和 excludes 分别声明依赖对和互斥对。按 records 中的 id、labels 检查每条记录及重复样本的一致性。
+只用标注和标签规则即可检查分类结构。逐条定位缺失的必需标签、共现的互斥标签和词表外标签，再核对同一编号的多次标注是否一致。
 
 ## 集成示例
 
@@ -104,7 +104,7 @@ multilabelaccord examples/clean.json --json > report.json
 
 ## 输入与输出
 
-输入为 UTF-8 JSON 对象。各字段的约束见上方工作原理。
+`vocabulary` 中的标签必须是互不重复的非空字符串。`requires` 和 `excludes` 的每项由两个词表中的标签组成。`records` 的每项包含字符串 `id` 和字符串数组 `labels`。同一 `id` 可以出现多次，标签集合不一致时会触发复核。
 
 下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
 
@@ -142,6 +142,10 @@ multilabelaccord [-h] [--version] [--json] input
 ## 适用范围与限制
 
 只验证显式规则，不判断真实类别。
+
+## 相关项目
+
+[cleanlab](https://github.com/cleanlab/cleanlab) 用模型预测估计标签质量。MultiLabelAccord 只需显式的标签约束和重复标注记录，不依赖模型预测。
 
 ## 开发验证
 
