@@ -2,7 +2,7 @@
 
 <img src="assets/banner.zh-CN.svg" alt="MultiLabelAccord · 多标签共存、互斥、缺失与重复标注一致性" width="100%">
 
-**多标签共存、互斥、缺失与重复标注一致性**
+**补多标签数据前，先找出缺失的上级标签和潜在冲突。**
 
 <img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
@@ -11,6 +11,28 @@
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+
+样本同时标了 `pup` 和 `plant`。由 `pup` 补出 `dog` 再补 `animal`，会与已有的 `plant` 互斥。
+
+```bash
+python multilabelaccord.py examples/ancestors.json --json
+```
+
+[输入](examples/ancestors.json) → [完整报告](examples/ancestors.report.json)，`REVIEW`，退出码 `1`。
+
+报告中的 `summary`
+
+```json
+{"annotations":1,"unique_samples":1,"flagged_rows":1,"blocked_rows":1}
+```
+
+## 哪些标签不能一起补？
+
+设 `follow_requires: true` 后，沿 `[子标签, 必需标签]` 逐层查找，直到没有新标签。`details.issues[0]` 中的 `missing_labels` 为 `["animal","dog"]`，`implied_exclusions` 为 `[["animal","plant"]]`。补标前先查第二项。循环依赖和重复规则都能终止，每行最多计入一次 `blocked_rows`。
+
+省略该字段时按直接规则检查。两种模式都从第 0 行编号，重复 ID 与第一次出现的标签集合比较，保留原始标注。
 
 ## 为什么用 MultiLabelAccord
 

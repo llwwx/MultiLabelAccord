@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "annotations": 1,
+    "unique_samples": 1,
+    "flagged_rows": 1,
+    "blocked_rows": 1
+  },
+  "details": {
+    "issues": [
+      {
+        "row": 0,
+        "id": "s1",
+        "flags": [
+          "requires:pup->dog"
+        ],
+        "missing_labels": [
+          "animal",
+          "dog"
+        ],
+        "implied_exclusions": [
+          [
+            "animal",
+            "plant"
+          ]
+        ]
+      }
+    ]
+  }
+}

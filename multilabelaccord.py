@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Detect duplicate labels, co-occurrence violations, and conflicting annotations."""
 
 from __future__ import annotations
 
@@ -43,12 +43,39 @@ def _object(pairs):
     return result
 
 
+def _finite_float(value):
+    parsed = float(value)
+    if not math.isfinite(parsed):
+        raise ValueError(f"number out of range: {value}")
+    return parsed
+
+
 def _constant(value):
     raise ValueError(f"invalid JSON constant: {value}")
 
 
 PROJECT = "MultiLabelAccord"
 TAGLINE = "Detect duplicate labels, co-occurrence violations, and conflicting annotations."
+
+
+def _implications(labels, graph, exclusions):
+    """Expand every reachable parent once, even when taxonomy edges cycle."""
+    present = set(labels)
+    pending = list(labels)
+    while pending:
+        for parent in graph.get(pending.pop(), ()):
+            if parent not in present:
+                present.add(parent)
+                pending.append(parent)
+    missing = sorted(present - labels)
+    blocked = sorted(
+        {
+            (a, b)
+            for a, b in exclusions
+            if a in present and b in present and (a not in labels or b not in labels)
+        }
+    )
+    return missing, [list(pair) for pair in blocked]
 
 
 def analyze(data, base_dir):
@@ -76,6 +103,14 @@ def analyze(data, base_dir):
 
     req = rules("requires")
     exc = rules("excludes")
+    follow = data.get("follow_requires", False)
+    if not isinstance(follow, bool):
+        raise ValueError("follow_requires must be a boolean")
+    graph = {}
+    if follow:
+        for child, parent in req:
+            graph.setdefault(child, set()).add(parent)
+    blocked_rows = 0
     rr = rows(data, "records")
     previous = {}
     issues = []
@@ -105,12 +140,17 @@ def analyze(data, base_dir):
             flags.append("conflicting_annotation")
         previous.setdefault(k, s)
         if flags:
-            issues.append({"row": i, "id": k, "flags": sorted(set(flags))})
-    return report(
-        not issues,
-        {"annotations": len(rr), "unique_samples": len(previous), "flagged_rows": len(issues)},
-        {"issues": issues},
-    )
+            issue = {"row": i, "id": k, "flags": sorted(set(flags))}
+            if follow:
+                missing, blocked = _implications(s, graph, exc)
+                issue["missing_labels"] = missing
+                issue["implied_exclusions"] = blocked
+                blocked_rows += bool(blocked)
+            issues.append(issue)
+    summary = {"annotations": len(rr), "unique_samples": len(previous), "flagged_rows": len(issues)}
+    if follow:
+        summary["blocked_rows"] = blocked_rows
+    return report(not issues, summary, {"issues": issues})
 
 
 def main(argv=None):
@@ -124,12 +164,13 @@ def main(argv=None):
             ns.input.read_text(encoding="utf-8"),
             object_pairs_hook=_object,
             parse_constant=_constant,
+            parse_float=_finite_float,
         )
         if not isinstance(data, dict):
             raise ValueError("input must be JSON object")
         result = analyze(data, ns.input.parent)
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, ArithmeticError, OSError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:

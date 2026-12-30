@@ -2,7 +2,7 @@
 
 <img src="assets/banner.svg" alt="MultiLabelAccord · Detect duplicate labels, co-occurrence violations, and conflicting annotations." width="100%">
 
-**Detect duplicate labels, co-occurrence violations, and conflicting annotations.**
+**Find missing ancestors before repairing a multi-label dataset.**
 
 <img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
@@ -11,6 +11,28 @@
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+
+A `pup` requires `dog`, which requires `animal`. This sample also contains `plant`. Adding every missing parent would violate an exclusion.
+
+```bash
+python multilabelaccord.py examples/ancestors.json --json
+```
+
+[Input](examples/ancestors.json) → [Full report](examples/ancestors.report.json) · `REVIEW` · exit `1`.
+
+Reported `summary`
+
+```json
+{"annotations":1,"unique_samples":1,"flagged_rows":1,"blocked_rows":1}
+```
+
+## Which labels can be added together?
+
+Set `follow_requires` to `true` to follow each `[child, required]` edge until no new label appears. In `details.issues[0]`, `missing_labels` is `["animal","dog"]` and `implied_exclusions` is `[["animal","plant"]]`. Inspect the second list before applying a correction. Repeated edges and cycles terminate. Each affected row contributes once to `blocked_rows`.
+
+Omit the option for the direct checks. Both modes keep the original row numbers, starting at zero, and compare repeated IDs with their first label set. Neither edits source annotations.
 
 ## Why MultiLabelAccord?
 

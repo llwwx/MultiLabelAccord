@@ -1,0 +1,34 @@
+{
+  "vocabulary": [
+    "pup",
+    "dog",
+    "animal",
+    "plant"
+  ],
+  "requires": [
+    [
+      "pup",
+      "dog"
+    ],
+    [
+      "dog",
+      "animal"
+    ]
+  ],
+  "excludes": [
+    [
+      "animal",
+      "plant"
+    ]
+  ],
+  "follow_requires": true,
+  "records": [
+    {
+      "id": "s1",
+      "labels": [
+        "pup",
+        "plant"
+      ]
+    }
+  ]
+}
