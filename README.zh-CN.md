@@ -1,20 +1,20 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="MultiLabelAccord · 多标签共存、互斥、缺失与重复标注一致性" width="100%">
-
-**补多标签数据前，先找出缺失的上级标签和潜在冲突。**
-
-<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
-
 [English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/MultiLabelAccord/actions/workflows/ci.yml)
+
+<img src="assets/banner.zh-CN.svg" alt="MultiLabelAccord · 补齐父标签，为什么反而冲突？" width="100%">
+
+**补标前逐级追踪缺失的父标签，找出互斥组合和同一样本的标注分歧。**
 
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
 
-**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+## 一分钟试跑
 
 样本同时标了 `pup` 和 `plant`。由 `pup` 补出 `dog` 再补 `animal`，会与已有的 `plant` 互斥。
+
+在仓库根目录用 Python 3.11 或更高版本运行
 
 ```bash
 python multilabelaccord.py examples/ancestors.json --json
@@ -22,11 +22,20 @@ python multilabelaccord.py examples/ancestors.json --json
 
 [输入](examples/ancestors.json) → [完整报告](examples/ancestors.report.json)，`REVIEW`，退出码 `1`。
 
+<img src="assets/concept.zh-CN.svg" alt="第 0 行已有 pup 和 plant。沿依赖关系补出 dog、animal 后，animal 和 plant 将同时出现。" width="100%">
+
+> 先回看 s1 的两个原始标签，再决定是否补上级标签。报告会保留原标注。
+
+<details>
+<summary>查看 JSON 示例</summary>
+
 报告中的 `summary`
 
 ```json
 {"annotations":1,"unique_samples":1,"flagged_rows":1,"blocked_rows":1}
 ```
+
+</details>
 
 ## 哪些标签不能一起补？
 
@@ -40,7 +49,9 @@ python multilabelaccord.py examples/ancestors.json --json
 - 互斥类别同时出现。
 - 同一编号的多份标注不一致。
 
-<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · flagged_rows" width="100%">
+## 工作原理
+
+只用标注和标签规则即可检查分类结构。逐条定位缺失的必需标签、共现的互斥标签和词表外标签，再核对同一编号的多次标注是否一致。
 
 ## 快速开始
 
@@ -58,11 +69,7 @@ multilabelaccord examples/clean.json --json
 multilabelaccord examples/flagged.json
 ```
 
-<img src="assets/demo.zh-CN.svg" alt="MultiLabelAccord 两组示例的终端输出及退出码 0 和 1" width="100%">
-
-## 工作原理
-
-只用标注和标签规则即可检查分类结构。逐条定位缺失的必需标签、共现的互斥标签和词表外标签，再核对同一编号的多次标注是否一致。
+<img src="assets/demo.zh-CN.svg" alt="MultiLabelAccord 终端实录，clean.json 退出码 0，flagged.json 退出码 1" width="100%">
 
 ## 集成示例
 
@@ -148,6 +155,8 @@ multilabelaccord [-h] [--version] [--json] input
 [cleanlab](https://github.com/cleanlab/cleanlab) 用模型预测估计标签质量。MultiLabelAccord 只需显式的标签约束和重复标注记录，不依赖模型预测。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，仅用标准库，版本 0.1.0，0BSD" width="490">
 
 仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
 

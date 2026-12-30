@@ -1,27 +1,121 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" xml:lang="zh-CN">
-<title>MultiLabelAccord · 多标签共存、互斥、缺失与重复标注一致性</title>
-<rect x="0" y="0" width="960" height="280" fill="#0a1426" rx="20" stroke="none"/>
-<defs><pattern id="mesh" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#304565"/></pattern></defs>
-<rect x="528" y="0" width="432" height="280" fill="url(#mesh)" rx="16" stroke="none"/>
-<rect x="38" y="45" width="6" height="6" fill="#79dfff" rx="2" stroke="none"/>
-<rect x="47" y="39" width="6" height="12" fill="#79dfff" rx="2" stroke="none"/>
-<rect x="56" y="33" width="6" height="18" fill="#79dfff" rx="2" stroke="none"/>
-<text x="80" y="50" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="15" font-weight="650" fill="#79dfff" text-anchor="start">数据与评估质量</text>
-<text x="36" y="116" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="49" font-weight="700" fill="#eff6ff" text-anchor="start">MultiLabelAccord</text>
-<text x="40" y="157" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="18" font-weight="400" fill="#b7c8df" text-anchor="start">多标签共存、互斥、缺失与重复标注一致性</text>
-<rect x="40" y="220" width="136" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="108.0" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">Python 3.11+</text>
-<rect x="188" y="220" width="107" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="241.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">本地命令行</text>
-<rect x="307" y="220" width="65" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="339.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">JSON</text>
-<rect x="580" y="31" width="346" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="606" cy="60" r="5" fill="#79dfff"/>
-<text x="622" y="65" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#b7c8df" text-anchor="start">示例对照</text>
-<rect x="600" y="82" width="305" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="602" y="115" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="19" font-weight="600" fill="#eff6ff" text-anchor="start">flagged_rows</text>
-<text x="603" y="163" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#6de6c4" text-anchor="start">通过</text>
-<text x="903" y="163" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<text x="603" y="213" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#ffbd7d" text-anchor="start">需复核</text>
-<text x="903" y="213" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">2</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="350" viewBox="0 0 1200 350" role="img" aria-labelledby="title desc">
+<title id="title">MultiLabelAccord</title>
+<desc id="desc">补齐父标签，为什么反而冲突？</desc>
+<rect x="0.00" y="0.00" width="1200.00" height="350.00" rx="0" fill="#fbf6e9" stroke="none" stroke-width="1" />
+<path d="M55.00 45.00 L120.00 45.00" fill="none" stroke="#c24b32" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="137.0" y="51.0" fill="#207765" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="start" letter-spacing="1.7" xml:space="preserve" >标注检查   /   标签层级</text>
+<text x="52.0" y="174.0" fill="#123c36" font-family="Georgia, 'Times New Roman', 'Songti SC', SimSun, 'Noto Serif CJK SC', serif" font-size="71.36" font-weight="600" text-anchor="start" letter-spacing="-2.3" xml:space="preserve" >MultiLabelAccord</text>
+<text x="56.0" y="233.0" fill="#123c36" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="31.00" font-weight="510" text-anchor="start" letter-spacing="-0.45" xml:space="preserve" >补齐父标签，为什么反而冲突？</text>
+<path d="M56.00 291.00 L624.00 291.00" fill="none" stroke="#cacfc3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<text x="56.0" y="322.0" fill="#207765" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="19.00" font-weight="630" text-anchor="start" letter-spacing="0" xml:space="preserve" >pup</text>
+<text x="157.0" y="322.0" fill="#207765" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="19.00" font-weight="630" text-anchor="start" letter-spacing="0" xml:space="preserve" >dog</text>
+<text x="258.0" y="322.0" fill="#207765" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="19.00" font-weight="630" text-anchor="start" letter-spacing="0" xml:space="preserve" >animal</text>
+<path d="M109.00 315.00 L135.00 315.00" fill="none" stroke="#207765" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M135 315 l-6.0 3.24 l0.0 -6.48 Z" fill="#207765" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M210.00 315.00 L236.00 315.00" fill="none" stroke="#207765" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M236 315 l-6.0 3.24 l0.0 -6.48 Z" fill="#207765" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="585.0" y="321.0" fill="#4a6961" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="17.00" font-weight="530" text-anchor="end" letter-spacing="0" xml:space="preserve" >依赖路径</text>
+<circle cx="935.00" cy="174.00" r="143.00" fill="#f2bb56" stroke="none" stroke-width="1" />
+<circle cx="935.00" cy="174.00" r="157.00" fill="none" stroke="#d5a654" stroke-width="1.4" stroke-dasharray="2 8"/>
+<ellipse cx="924.00" cy="306.00" rx="216.00" ry="12.00" fill="#d5d7ac" stroke="none" stroke-width="1" />
+<g transform="translate(831 300) rotate(-28) scale(1.34)">
+<path d="M0 0 Q-9 -75 12 -144" fill="none" stroke="#366f55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(0 -23) rotate(-68) scale(1.04)">
+<path d="M0 0 Q-28 -30 0 -64 Q25 -33 0 0Z" fill="#366f55" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0 -1 Q-4 -30 0 -54" fill="none" stroke="#e7dcaa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="translate(-1 -45) rotate(62) scale(0.94)">
+<path d="M0 0 Q-28 -30 0 -64 Q25 -33 0 0Z" fill="#366f55" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0 -1 Q-4 -30 0 -54" fill="none" stroke="#e7dcaa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="translate(-1 -71) rotate(-64) scale(0.86)">
+<path d="M0 0 Q-28 -30 0 -64 Q25 -33 0 0Z" fill="#366f55" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0 -1 Q-4 -30 0 -54" fill="none" stroke="#e7dcaa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="translate(1 -96) rotate(61) scale(0.7)">
+<path d="M0 0 Q-28 -30 0 -64 Q25 -33 0 0Z" fill="#366f55" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0 -1 Q-4 -30 0 -54" fill="none" stroke="#e7dcaa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="translate(5 -112) rotate(-43) scale(0.65)">
+<path d="M0 0 Q-28 -30 0 -64 Q25 -33 0 0Z" fill="#366f55" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0 -1 Q-4 -30 0 -54" fill="none" stroke="#e7dcaa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="translate(7 -127) rotate(18) scale(0.66)">
+<path d="M0 0 Q-28 -30 0 -64 Q25 -33 0 0Z" fill="#366f55" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0 -1 Q-4 -30 0 -54" fill="none" stroke="#e7dcaa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+</g>
+<g transform="translate(817 302) rotate(-70) scale(0.72)">
+<path d="M0 0 Q-9 -75 12 -144" fill="none" stroke="#8a9e57" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(0 -23) rotate(-68) scale(1.04)">
+<path d="M0 0 Q-28 -30 0 -64 Q25 -33 0 0Z" fill="#8a9e57" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0 -1 Q-4 -30 0 -54" fill="none" stroke="#f4e8bb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="translate(-1 -45) rotate(62) scale(0.94)">
+<path d="M0 0 Q-28 -30 0 -64 Q25 -33 0 0Z" fill="#8a9e57" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0 -1 Q-4 -30 0 -54" fill="none" stroke="#f4e8bb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="translate(-1 -71) rotate(-64) scale(0.86)">
+<path d="M0 0 Q-28 -30 0 -64 Q25 -33 0 0Z" fill="#8a9e57" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0 -1 Q-4 -30 0 -54" fill="none" stroke="#f4e8bb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="translate(1 -96) rotate(61) scale(0.7)">
+<path d="M0 0 Q-28 -30 0 -64 Q25 -33 0 0Z" fill="#8a9e57" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0 -1 Q-4 -30 0 -54" fill="none" stroke="#f4e8bb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="translate(5 -112) rotate(-43) scale(0.65)">
+<path d="M0 0 Q-28 -30 0 -64 Q25 -33 0 0Z" fill="#8a9e57" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0 -1 Q-4 -30 0 -54" fill="none" stroke="#f4e8bb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="translate(7 -127) rotate(18) scale(0.66)">
+<path d="M0 0 Q-28 -30 0 -64 Q25 -33 0 0Z" fill="#8a9e57" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0 -1 Q-4 -30 0 -54" fill="none" stroke="#f4e8bb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+</g>
+<g transform="translate(1090 309) rotate(28) scale(0.84)">
+<path d="M0 0 Q-9 -75 12 -144" fill="none" stroke="#22826a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(0 -23) rotate(-68) scale(1.04)">
+<path d="M0 0 Q-28 -30 0 -64 Q25 -33 0 0Z" fill="#22826a" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0 -1 Q-4 -30 0 -54" fill="none" stroke="#e8d69e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="translate(-1 -45) rotate(62) scale(0.94)">
+<path d="M0 0 Q-28 -30 0 -64 Q25 -33 0 0Z" fill="#22826a" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0 -1 Q-4 -30 0 -54" fill="none" stroke="#e8d69e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="translate(-1 -71) rotate(-64) scale(0.86)">
+<path d="M0 0 Q-28 -30 0 -64 Q25 -33 0 0Z" fill="#22826a" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0 -1 Q-4 -30 0 -54" fill="none" stroke="#e8d69e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="translate(1 -96) rotate(61) scale(0.7)">
+<path d="M0 0 Q-28 -30 0 -64 Q25 -33 0 0Z" fill="#22826a" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0 -1 Q-4 -30 0 -54" fill="none" stroke="#e8d69e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="translate(5 -112) rotate(-43) scale(0.65)">
+<path d="M0 0 Q-28 -30 0 -64 Q25 -33 0 0Z" fill="#22826a" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0 -1 Q-4 -30 0 -54" fill="none" stroke="#e8d69e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="translate(7 -127) rotate(18) scale(0.66)">
+<path d="M0 0 Q-28 -30 0 -64 Q25 -33 0 0Z" fill="#22826a" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0 -1 Q-4 -30 0 -54" fill="none" stroke="#e8d69e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+</g>
+<path d="M914 258 C863 250 844 199 868 188 C878 211 895 214 921 212 L946 237Z" fill="#994326" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M884 247 C866 198 915 182 952 180 L980 155 L1029 174 L1023 265 Q1045 276 1041 299 L882 299 C865 281 869 269 884 247Z" fill="#ac5030" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M976 159 Q997 166 1029 169 L1021 267 Q1047 277 1041 299 L990 299 Q983 265 984 222 Q972 208 968 182Z" fill="#fff1c8" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M996 208 L1001 276 Q1023 282 1019 299 L969 299 L958 217Z" fill="#d97639" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M894 296 Q873 274 893 242 C925 203 971 240 956 273 Q980 272 978 299 L894 299Z" fill="#e98a45" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M950 268 Q947 247 931 244 M960 295 L960 289 M970 296 L970 291" fill="none" stroke="#7f3723" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M936 157 C921 94 950 62 995 59 Q1032 59 1045 93 Q1050 108 1077 101 Q1091 116 1082 136 Q1073 158 1040 162 L1020 189 L960 187Z" fill="#dd763a" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1004 60 Q1037 68 1045 93 Q1050 108 1077 101 Q1091 116 1082 136 Q1073 158 1040 162 L1020 189 L1003 176 L1013 143 Q1023 116 1015 93Z" fill="#fff1c8" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M965 74 Q922 87 907 143 Q898 193 928 187 Q953 192 964 120 Q974 90 965 74Z" fill="#623726" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M913 160 Q926 151 934 116" fill="none" stroke="#935437" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<ellipse cx="1033.00" cy="97.00" rx="5.00" ry="6.00" fill="#123c36" stroke="none" stroke-width="1" />
+<circle cx="1035.00" cy="95.00" r="1.60" fill="#fff" stroke="none" stroke-width="1" />
+<path d="M1068 104 Q1086 94 1089 104 Q1091 116 1076 119Z" fill="#123c36" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1081 121 Q1073 142 1052 134" fill="none" stroke="#123c36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M950 162 Q983 188 1027 170 L1022 185 Q986 202 950 178Z" fill="#17564c" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="1012.00" cy="195.00" r="10.00" fill="#f9c94f" stroke="#123c36" stroke-width="2" />
+<path d="M1082 71 Q1092 25 1133 34 Q1116 69 1082 71" fill="#207765" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1070 78 L1120 42" fill="none" stroke="#12493c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M738.00 302.00 L1115.00 302.00" fill="none" stroke="#123c36" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

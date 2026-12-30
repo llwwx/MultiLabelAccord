@@ -1,20 +1,20 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="MultiLabelAccord · Detect duplicate labels, co-occurrence violations, and conflicting annotations." width="100%">
-
-**Find missing ancestors before repairing a multi-label dataset.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
-
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/MultiLabelAccord/actions/workflows/ci.yml)
+
+<img src="assets/banner.svg" alt="MultiLabelAccord · When a parent label conflicts" width="100%">
+
+**Trace missing parent labels, mutually exclusive pairs and conflicting annotations before you edit a multi-label dataset.**
 
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
 
-**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+## One-minute demo
 
 A `pup` requires `dog`, which requires `animal`. This sample also contains `plant`. Adding every missing parent would violate an exclusion.
+
+From the checkout with Python 3.11 or later
 
 ```bash
 python multilabelaccord.py examples/ancestors.json --json
@@ -22,11 +22,20 @@ python multilabelaccord.py examples/ancestors.json --json
 
 [Input](examples/ancestors.json) → [Full report](examples/ancestors.report.json) · `REVIEW` · exit `1`.
 
+<img src="assets/concept.svg" alt="Row 0 already contains pup and plant. Following the requirements adds dog and animal, which would put animal and plant together." width="100%">
+
+> Check the two original labels on s1 before adding either parent. The report leaves both annotations untouched.
+
+<details>
+<summary>Inspect the JSON example</summary>
+
 Reported `summary`
 
 ```json
 {"annotations":1,"unique_samples":1,"flagged_rows":1,"blocked_rows":1}
 ```
+
+</details>
 
 ## Which labels can be added together?
 
@@ -40,7 +49,9 @@ Omit the option for the direct checks. Both modes keep the original row numbers,
 - Exclusive classes co-occur.
 - Repeated IDs disagree.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · flagged_rows" width="100%">
+## How it works
+
+Taxonomy constraints catch structural inconsistencies even without a trained model. Check explicit required co-label rules, mutually exclusive pairs, vocabulary and conflicting samples.
 
 ## Quick start
 
@@ -58,11 +69,7 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 multilabelaccord examples/flagged.json
 ```
 
-<img src="assets/demo.svg" alt="MultiLabelAccord terminal output for both fixtures, exit codes 0 and 1" width="100%">
-
-## How it works
-
-Taxonomy constraints catch structural inconsistencies even without a trained model. Check explicit required co-label rules, mutually exclusive pairs, vocabulary and conflicting samples.
+<img src="assets/demo.svg" alt="MultiLabelAccord terminal runs, clean.json exits 0 and flagged.json exits 1" width="100%">
 
 ## Integration
 
@@ -148,6 +155,8 @@ Flags are structural review candidates, not proof that human labels are incorrec
 [cleanlab](https://github.com/cleanlab/cleanlab). Cleanlab estimates label quality from model predictions. This tool checks only explicit taxonomy and repeated annotations with no predictions.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, standard library, v0.1.0, 0BSD" width="490">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 
